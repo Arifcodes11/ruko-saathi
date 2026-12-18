@@ -1,0 +1,25 @@
+name: Security checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Pattern + security tests
+        run: npm run check
+      - name: Reproducible release build (twice, hashes must match)
+        run: |
+          python3 scripts/build-release.py /tmp/ruko-a.zip
+          python3 scripts/build-release.py /tmp/ruko-b.zip
+          cmp /tmp/ruko-a.zip /tmp/ruko-b.zip
+          sha256sum /tmp/ruko-a.zip
