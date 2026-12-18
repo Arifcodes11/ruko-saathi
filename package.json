@@ -1,0 +1,10 @@
+{
+  "description": "Free, private, local-only scam pause Chrome extension for families.",
+  "name": "ruko-saathi",
+  "private": true,
+  "scripts": {
+    "check": "node --check src/patterns.js && node --check src/content.js && node --check src/popup.js && node --check src/background.js && node --check src/demo.js && node tests/patterns.test.js && node tests/security.test.js",
+    "test": "node tests/patterns.test.js && node tests/security.test.js"
+  },
+  "version": "0.2.2"
+}

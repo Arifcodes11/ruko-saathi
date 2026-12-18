@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ruko Saathi</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div class="stop" aria-hidden="true">STOP</div>
+      <div>
+        <p class="eyebrow">FREE • PRIVATE • 100% LOCAL</p>
+        <h1>Ruko Saathi</h1>
+        <p class="tagline">Ruko. Socho. Phir click karo.</p>
+      </div>
+      <label class="switch" title="Turn protection on or off">
+        <input id="enabled" type="checkbox" />
+        <span aria-hidden="true"></span>
+      </label>
+    </header>
+
+    <p id="status" class="status" role="status">Protection is on for WhatsApp Web and Gmail.</p>
+
+    <section class="card">
+      <label for="language">Warning language</label>
+      <select id="language">
+        <option value="hinglish">Hinglish — Ruko, OTP mat batao</option>
+        <option value="hi">हिन्दी — रुको, OTP मत बताओ</option>
+        <option value="en">English — Stop, never share OTP</option>
+      </select>
+
+      <label for="familyPhone">Family number for “Call family first”</label>
+      <input id="familyPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210" />
+      <p class="hint">Saved only in this browser. Never sent anywhere.</p>
+
+      <label for="verificationWord">Family word (anti-fake-warning)</label>
+      <input id="verificationWord" type="text" maxlength="24" autocomplete="off" placeholder="e.g. Mango Tree" />
+      <p class="hint">Only the real Ruko warning can show this word. A fake website popup cannot know it.</p>
+
+      <div class="grid">
+        <div>
+          <label for="sensitivity">Sensitivity</label>
+          <select id="sensitivity">
+            <option value="normal">Normal</option>
+            <option value="strict">Strict</option>
+          </select>
+        </div>
+        <div>
+          <label for="pauseSeconds">Pause</label>
+          <select id="pauseSeconds">
+            <option value="3">3 seconds</option>
+            <option value="5">5 seconds</option>
+            <option value="10">10 seconds</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button id="checkPage" class="primary" type="button">🛡️ Check this page now</button>
+      <button id="openDemo" type="button">▶ Try the demo</button>
+    </div>
+
+    <section class="privacy">
+      <strong>Privacy promise</strong>
+      <p>Ruko reads visible page text only on your device to spot scam signs. It never reads typed OTPs, never stores messages, and has no server, account, ads or tracking.</p>
+    </section>
+
+    <footer>Shortcut: <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd> to check any page.</footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
